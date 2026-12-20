@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11100f">
+    <meta name="description" content="Mongol Cinema — Монгол киноны шинэ ертөнц. Өөрт тохирох гишүүнчлэлээ сонгоорой.">
+    <title>Гишүүнчлэл — Mongol Cinema</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Mongol Cinema нүүр хуудас">
+        <span class="brand-mark">М</span>
+        <span class="brand-name">MONGOL<span> CINEMA</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Үндсэн цэс">
+        <a href="#movies">Кинонууд</a>
+        <a href="#plans">Гишүүнчлэл</a>
+        <a href="#account" id="account-nav" hidden>Миний булан</a>
+      </nav>
+      <div class="header-actions">
+        <span class="member-chip" id="member-chip" hidden></span>
+        <button class="button button-quiet" id="auth-button" type="button">Нэвтрэх</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> МОНГОЛ КИНОНЫ ШИНЭ ЕРТӨНЦ</div>
+          <h1>Таны дараагийн<br><span>дуртай кино</span> эндээс.</h1>
+          <p>Өөрт тохирох гишүүнчлэлээ сонгоод Монголын шилдэг кинонуудыг хүссэн үедээ үзээрэй.</p>
+          <a class="button button-gold" href="#plans">Гишүүнчлэл сонгох <span aria-hidden="true">↗</span></a>
+          <div class="hero-note"><span class="live-dot"></span> Шинэ кино, шинэ мэдрэмж</div>
+        </div>
+        <div class="hero-art" aria-label="Кино хальсны чимэглэл">
+          <div class="film-orb orb-one"></div>
+          <div class="film-orb orb-two"></div>
+          <div class="film-frame">
+            <div class="frame-number">MC&nbsp; / &nbsp;01</div>
+            <div class="frame-title">ТҮҮХ<br>БҮР<br><span>ЭХЛЭЛТЭЙ</span></div>
+            <div class="frame-footer"><span>УЛААНБААТАР</span><span>47°55' N</span></div>
+          </div>
+          <div class="art-caption">КИНОГООР АМЬДАРЪЯ</div>
+        </div>
+        <div class="hero-index"><span>01</span> / 03</div>
+      </section>
+
+      <section class="section movies-section" id="movies">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> СОНГОЛТТОЙ ЕРТӨНЦ</div><h2>Киноны сан</h2></div>
+          <span class="section-side-note">Гишүүнчлэлийн эрхээс хамаарч үзэх боломжтой</span>
+        </div>
+        <div class="movie-grid" id="movie-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="section plans-section" id="plans">
+        <div class="center-heading">
+          <div class="eyebrow"><span class="eyebrow-line"></span> ӨӨРТ ТОХИРУУЛ</div>
+          <h2>Киноны эрхээ сонгоорой</h2>
+          <p>Хэзээ ч эхэлж болно. Үнийн дүн Монгол төгрөгөөр тооцогдоно.</p>
+        </div>
+        <div class="plans-grid" id="plans-grid" aria-live="polite"></div>
+        <p class="plans-footnote"><span aria-hidden="true">◈</span> Төлбөр амжилттай баталгаажсаны дараа л эрх идэвхжинэ.</p>
+      </section>
+
+      <section class="section account-section" id="account" hidden>
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> ТАНЫ ГИШҮҮНЧЛЭЛ</div><h2>Миний булан</h2></div>
+          <button class="button button-outline" id="refresh-account" type="button">Шинэчлэх</button>
+        </div>
+        <div class="account-grid">
+          <article class="account-card membership-card" id="membership-card"></article>
+          <article class="account-card">
+            <div class="card-topline"><h3>Төлбөрийн түүх</h3><span class="muted-label">Сүүлийн 100</span></div>
+            <div class="payment-list" id="payment-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section admin-section" id="admin" hidden>
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> УДИРДЛАГЫН БУЛАН</div><h2>Төлбөрийн хяналт</h2></div>
+          <span class="admin-only-tag">Зөвхөн админ</span>
+        </div>
+        <div class="admin-summary" id="admin-summary"></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Гишүүн</th><th>Багц</th><th>Дүн</th><th>Төлөв</th><th>Үйлдэл</th></tr></thead>
+            <tbody id="admin-payments"></tbody>
+          </table>
+        </div>
+        <p class="admin-note">Амжилттай болгохын өмнө банк эсвэл төлбөрийн gateway дээр гүйлгээг нягталж, гүйлгээний дугаарыг заавал тэмдэглэнэ үү.</p>
+        <div class="section-heading admin-subs-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> ИДЭВХТЭЙ ЭРХҮҮД</div><h2>Гишүүнчлэлийн удирдлага</h2></div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Гишүүн</th><th>Багц</th><th>Дуусах огноо</th><th>Төлөв</th><th>Үйлдэл</th></tr></thead>
+            <tbody id="admin-subscriptions"></tbody>
+          </table>
+        </div>
+        <p class="admin-note">Админ цуцлалт үзэх эрхийг шууд хаана; банкны буцаалтыг автоматаар хийхгүй.</p>
+      </section>
+
+      <section class="section how-section" id="how">
+        <div class="how-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> ЭНГИЙН, ТОДОРХОЙ</div>
+          <h2>Гурван алхам.<br><span>Нэг шинэ ертөнц.</span></h2>
+        </div>
+        <div class="how-steps">
+          <article><span>01</span><h3>Багцаа сонго</h3><p>Үнэгүй, Премиум эсвэл VIP эрхээ сонгоно.</p></article>
+          <article><span>02</span><h3>Төлбөрөө баталгаажуул</h3><p>Төлбөрийг нягталж баталгаажуулсны дараа эрх идэвхжинэ.</p></article>
+          <article><span>03</span><h3>Киноноосоо таашаал ав</h3><p>Таны эрхэд багтсан киногоо дуртай үедээ үзээрэй.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="/"><span class="brand-mark">М</span><span class="brand-name">MONGOL<span> CINEMA</span></span></a>
+      <p>Монголын түүх, дуу хоолой, кино урлаг.</p>
+      <span class="footer-copy">© 2025 MONGOL CINEMA</span>
+    </footer>
+
+    <dialog class="auth-dialog" id="auth-dialog">
+      <form class="auth-form" id="auth-form">
+        <button class="dialog-close" id="close-auth" type="button" aria-label="Хаах">×</button>
+        <div class="eyebrow"><span class="eyebrow-line"></span> MONGOL CINEMA</div>
+        <h2 id="auth-title">Тавтай морил</h2>
+        <p class="auth-intro" id="auth-intro">Киноны ертөнцөд нэвтрэхийн тулд бүртгэлдээ орно уу.</p>
+        <label id="name-field" hidden>Таны нэр<input name="name" autocomplete="name" minlength="2" maxlength="80"></label>
+        <label>Имэйл хаяг<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label>Нууц үг<input name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="256"></label>
+        <p class="form-message" id="auth-message" role="status"></p>
+        <button class="button button-gold form-submit" type="submit" id="auth-submit">Нэвтрэх</button>
+        <button class="text-button" type="button" id="toggle-auth">Шинэ хэрэглэгч үү? Бүртгүүлэх</button>
+        <p class="form-hint">Нууц үг дор хаяж 12 тэмдэгт байна.</p>
+      </form>
+    </dialog>
+
+    <dialog class="payment-dialog" id="payment-dialog">
+      <div class="payment-dialog-inner">
+        <button class="dialog-close" id="close-payment" type="button" aria-label="Хаах">×</button>
+        <div class="payment-icon">◈</div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> ТӨЛБӨРИЙН ХҮСЭЛТ</div>
+        <h2>Хүсэлт бүртгэгдлээ</h2>
+        <p class="form-hint" id="payment-reference"></p>
+        <p class="payment-amount" id="payment-amount"></p>
+        <span class="status-pill status-pending" id="payment-status">Хүлээгдэж байна</span>
+        <div class="instructions-box"><strong>Төлбөрийн заавар</strong><p id="payment-instructions"></p></div>
+        <p class="form-hint">Гүйлгээ баталгаажсаны дараа гишүүнчлэл идэвхжинэ. Энэ хүсэлт өөрөө төлбөр амжилттай болсон гэсэн үг биш.</p>
+        <button class="button button-outline form-submit" id="payment-done" type="button">Ойлголоо</button>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
