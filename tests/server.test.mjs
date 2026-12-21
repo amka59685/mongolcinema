@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { createApplication } from "../server.mjs";
+import { createVercelHandler } from "../api/index.mjs";
+import vercelConfig from "../vercel.json" with { type: "json" };
 
 let server;
 let database;
@@ -166,5 +169,41 @@ test("production startup requires an admin bootstrap when the database is empty"
     );
   } finally {
     await rm(productionDirectory, { recursive: true, force: true });
+  }
+});
+
+test("Vercel function handler serves API requests without starting a second server", async () => {
+  assert.equal(typeof (await import("../api/index.mjs")).default, "function");
+  assert.deepEqual(vercelConfig.builds.map(({ src }) => src), ["api/index.mjs", "public/**"]);
+  assert.equal(vercelConfig.routes[0].dest, "/api/index.mjs");
+  const functionDirectory = await mkdtemp(join(tmpdir(), "mongolcinema-function-test-"));
+  const handler = createVercelHandler({ dataDirectory: functionDirectory });
+  const functionServer = createServer(handler);
+  try {
+    await new Promise((resolve) => functionServer.listen(0, "127.0.0.1", resolve));
+    const response = await fetch(`http://127.0.0.1:${functionServer.address().port}/api/plans`);
+    const data = await response.json();
+    assert.equal(response.status, 200);
+    assert.deepEqual(data.plans.map(({ id }) => id), ["free", "premium", "vip"]);
+  } finally {
+    await new Promise((resolve) => functionServer.close(resolve));
+    await handler.close();
+    await rm(functionDirectory, { recursive: true, force: true });
+  }
+});
+
+test("Vercel reports missing production admin setup as a configuration response", async () => {
+  const functionDirectory = await mkdtemp(join(tmpdir(), "mongolcinema-function-config-test-"));
+  const handler = createVercelHandler({ dataDirectory: functionDirectory, production: true });
+  const functionServer = createServer(handler);
+  try {
+    await new Promise((resolve) => functionServer.listen(0, "127.0.0.1", resolve));
+    const response = await fetch(`http://127.0.0.1:${functionServer.address().port}/api/plans`);
+    const data = await response.json();
+    assert.equal(response.status, 503);
+    assert.match(data.error, /ADMIN_EMAIL болон ADMIN_PASSWORD/);
+  } finally {
+    await new Promise((resolve) => functionServer.close(resolve));
+    await rm(functionDirectory, { recursive: true, force: true });
   }
 });

@@ -242,7 +242,9 @@ export async function createApplication(options = {}) {
 
   if (config.production && !config.adminEmail && !config.adminPassword && !database.prepare("SELECT id FROM users WHERE role = 'admin' LIMIT 1").get()) {
     database.close();
-    throw new Error("Үйлдвэрлэлийн эхний тохиргоонд ADMIN_EMAIL болон ADMIN_PASSWORD шаардлагатай.");
+    throw Object.assign(new Error("Үйлдвэрлэлийн эхний тохиргоонд ADMIN_EMAIL болон ADMIN_PASSWORD шаардлагатай."), {
+      code: "ADMIN_BOOTSTRAP_REQUIRED"
+    });
   }
 
   if (config.adminEmail || config.adminPassword) {
